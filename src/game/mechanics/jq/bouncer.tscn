@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://31ogju2fyepp"]
+
+[ext_resource type="PackedScene" uid="uid://bafqrffsm70ms" path="res://src/game/components/strikable.tscn" id="1_j0lsg"]
+[ext_resource type="Script" uid="uid://cygpwstejyu6g" path="res://src/scripts/nodes/game/Bouncer.cs" id="2_ptd7l"]
+[ext_resource type="Texture2D" uid="uid://81ttvyf6wa8l" path="res://assets/sprites/placeholder/bouncer.png" id="3_d5gxm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j0lsg"]
+resource_local_to_scene = true
+radius = 40.0
+
+[node name="Bouncer" unique_id=558509703 instance=ExtResource("1_j0lsg")]
+script = ExtResource("2_ptd7l")
+Radius = 40.0
+InterruptDive = false
+
+[node name="CollisionShape" type="CollisionShape2D" parent="." index="0" unique_id=1799726382]
+shape = SubResource("CircleShape2D_j0lsg")
+
+[node name="Sprite" type="Sprite2D" parent="." index="1" unique_id=1470821597]
+texture = ExtResource("3_d5gxm")

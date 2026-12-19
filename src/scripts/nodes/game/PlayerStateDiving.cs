@@ -6,7 +6,7 @@ using System;
 public partial class PlayerStateDiving : State
 {
 
-	private const float _diveSpeed = 720.0f;
+	private const float _diveSpeed = 600.0f;
 
 	[Export]
 	private Player _player;
@@ -16,20 +16,44 @@ public partial class PlayerStateDiving : State
 	public override void OnStateEntered(string lastState, Variant? flags = null)
 	{
 		_currentDirection = (int)flags.Value;
-		GD.Print("Started dive");
+
+		_player.LastDirection = _currentDirection;
+		_player.Sprite.FlipH = _currentDirection < 0;
+		_player.SetCollisionMaskValue(2, true);
+
+		_player.SetStrikableMonitoring(true);
 	}
 
 	public override void StatePhysicsProcess(double delta)
 	{	
+
+		if (_player.Controller.IsActionJustPressed("down"))
+		{
+			StateMachine.ChangeState("Physics");
+			return;
+		}
+
 		Vector2 velocity = new Vector2(_currentDirection * _diveSpeed, _diveSpeed);
 
 		_player.Velocity = velocity;
 		_player.MoveAndSlide();
 
+		if (_player.IsOnWall())
+		{
+			StateMachine.ChangeState("Physics");
+			return;
+		}
+
 		if (_player.IsOnFloor())
 		{
 			Variant flags = Variant.CreateFrom(_currentDirection);
 			StateMachine.ChangeState("Skating", flags);
+			return;
 		}
 	}
+
+    public override void OnStateExited(string nextState, Variant? flags = null)
+    {
+        _player.SetStrikableMonitoring(false);
+    }
 }

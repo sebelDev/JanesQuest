@@ -15,11 +15,17 @@ public partial class PlayerStateSkating : State
 	public override void OnStateEntered(string lastState, Variant? flags = null)
 	{
 		_currentDirection = (int)flags.Value;
-		GD.Print("Started skating");
 	}
 
 	public override void StatePhysicsProcess(double delta)
 	{	
+
+		if (_player.Controller.IsActionJustPressed("down"))
+		{
+			StateMachine.ChangeState("Physics");
+			return;
+		}
+
 		Vector2 velocity = _player.Velocity;
 
 		int direction = Mathf.Sign(_player.Controller.GetAxis("left", "right"));
@@ -31,6 +37,12 @@ public partial class PlayerStateSkating : State
 
 		velocity.X = Mathf.MoveToward(velocity.X, targetSpeed, Player.Acceleration * (float)delta / 2.0f);
 		velocity = _player.ApplyGeneralVerticalPhysics(velocity, delta, true);
+
+		// Cancel if the player dived during the function called above
+		if (StateMachine.CurrentStateName != "Skating")
+		{
+			return;
+		}
 
 		_player.Velocity = velocity;
 		_player.MoveAndSlide();

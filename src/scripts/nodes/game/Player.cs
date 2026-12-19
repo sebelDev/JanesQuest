@@ -1,8 +1,9 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
-// Player character.
+// Player character. Mainly uses a StateMachine.
 [GlobalClass]
 public partial class Player : CharacterBody2D
 {
@@ -26,18 +27,25 @@ public partial class Player : CharacterBody2D
 	// Maximum falling speed
 	public const float FastFallSpeed = 1050.0f;
 
+	public const float WallFallSpeed = 500.0f;
+
 	// How fast to move upwards when jumping
 	public const float JumpForce = -450.0f;
 
 	public bool CanJump = false;
 
-	public int LastDirection = 0;
+	public int LastDirection = 1;
 
 	[Export]
 	public Controller Controller;
 
+	[Export]
+	public bool HasSkateboard = true;
+
 	// Onready.
 	public StateMachine StateMachine;
+
+	public AnimatedSprite2D Sprite;
 
 	// Onready. Used to detect walls on the left for wall jumps.
 	public RayCast2D WallRayL;
@@ -45,6 +53,9 @@ public partial class Player : CharacterBody2D
 	// Onready. Used to detect walls on the right for wall jumps.
 	public RayCast2D WallRayR;
 
+	private int _lastWallJumpDirection = 0;
+
+	// Onready.
 	private RayCast2D _groundRay;
 
 	// Onready.
@@ -56,18 +67,32 @@ public partial class Player : CharacterBody2D
 	// Onready.
 	private Timer _coyoteTimer;
 
+	// Onready.
+	private Timer _wallJumpTimer;
+
+	// Onready.
+	private Area2D _strikableDetector;
 
 	public override void _Ready()
 	{
 		StateMachine = GetNode<StateMachine>("StateMachine");
 		WallRayL = GetNode<RayCast2D>("WallRayL");
 		WallRayR = GetNode<RayCast2D>("WallRayR");
+		Sprite = GetNode<AnimatedSprite2D>("Sprite");
 
 		_groundRay = GetNode<RayCast2D>("GroundRay");
+		_strikableDetector = GetNode<Area2D>("StrikableDetector");
 
 		_jumpBuffer = GetNode<Timer>("JumpBuffer");
 		_jumpTimer = GetNode<Timer>("JumpTimer");
 		_coyoteTimer = GetNode<Timer>("CoyoteTimer");
+		_wallJumpTimer = GetNode<Timer>("WallJumpTimer");
+	}
+
+	public void PlaySound(string name)
+	{
+		AudioStreamPlayer2D sound = GetNodeOrNull<AudioStreamPlayer2D>("Sounds/" + name);
+		sound?.Play();
 	}
 
 	// Returns the direction of the slidable wall to the side of the player.
@@ -106,15 +131,27 @@ public partial class Player : CharacterBody2D
 		return velocity;
 	}
 
+	// Gravity when sliding against a wall.
+	private Vector2 ApplyWallGravity(Vector2 velocity, double delta)
+	{
+		// Gravity
+		float currentGravity = SlowGravity;
+
+		velocity.Y = Mathf.Min(velocity.Y, WallFallSpeed);
+		velocity.Y = Mathf.MoveToward(velocity.Y, WallFallSpeed, currentGravity * (float)delta);
+
+		return velocity;
+	}
+
 	// Moves player up if the jump button is held, accounting for jump buffer and coyote time.
-	private Vector2 HandleGeneralJump(Vector2 velocity, bool canWallJump)
+	private Vector2 HandleGeneralJump(Vector2 velocity)
 	{
 		if (Controller.IsActionPressed("jump"))
 		{
 			
 			if ((CanJump || _coyoteTimer.TimeLeft > 0.0f) && _jumpTimer.TimeLeft <= 0.0f)
 			{
-
+				PlaySound("PlayerJump");
 				_jumpTimer.Start();
 				_jumpBuffer.Stop();
 				_coyoteTimer.Stop();
@@ -142,6 +179,11 @@ public partial class Player : CharacterBody2D
 		return velocity;
 	}
 
+	public void SetStrikableMonitoring(bool monitoring)
+	{
+		_strikableDetector.Monitoring = monitoring;
+	}
+
 	// Handles jump and gravity simultaneously. Also does wall jumps, and if allowed, diving.
 	// The reason for most of this physics code being here instead of in PlayerStatePhysics is because both the physics state and skating state need to use this.
 	public Vector2 ApplyGeneralVerticalPhysics(Vector2 velocity, double delta, bool allowDive)
@@ -152,42 +194,68 @@ public partial class Player : CharacterBody2D
 		// Reset vertical velocity on the groumd.
 		if (IsOnFloor())
 		{
-			velocity.Y = 0.0f;
+			velocity.Y = Mathf.Min(0.0f, velocity.Y);
 
 			if ((!Controller.IsActionPressed("jump")) || _jumpBuffer.TimeLeft > 0.0f)
 			{
-				
 				CanJump = true;
 				_coyoteTimer.Stop();
 			}
 		}
 		else
 		{	
-
-			velocity = ApplyGeneralGravity(velocity, delta);
+			
+			// Wall sliding. Apply less gravity when the player is clinging to a wall.
+			int direction = Mathf.Sign(Controller.GetAxis("left", "right"));
+			if (canWallJump && wallDirection == direction)
+			{
+				velocity = ApplyWallGravity(velocity, delta);
+			}
+			else
+			{			
+				velocity = ApplyGeneralGravity(velocity, delta);
+			}
 
 			// Jump buffer. Allows regular jumps and wall jumps.
 			if (Controller.IsActionJustPressed("jump"))
 			{	
 
-				if (allowDive && !(_groundRay.IsColliding() || canWallJump))
-				{
-					Variant flags = Variant.CreateFrom(LastDirection);
+				if (allowDive && !((_groundRay.IsColliding() && velocity.Y > 0.0f) || canWallJump || _coyoteTimer.TimeLeft > 0.0f))
+				{	
+
+					if (direction == 0)
+					{
+						direction = LastDirection;
+					}
+
+					Variant flags = Variant.CreateFrom(direction);
 					StateMachine.ChangeState("Diving", flags);
 					return velocity;
 				}
 				
 				_jumpBuffer.Start();
-				
+				GD.Print("jump buffer jump");
 			}
 
 			// Wall jump.
 			if (canWallJump && (Controller.IsActionJustPressed("jump") || (_jumpBuffer.TimeLeft > 0.0f && Controller.IsActionPressed("jump")) ))
 			{
-				_jumpBuffer.Stop();
+
+				if (StateMachine.CurrentStateName != "Physics")
+				{
+					StateMachine.ChangeState("Physics");
+				}
+
+				PlaySound("PlayerJump");
+				_lastWallJumpDirection = wallDirection;
+
 				CanJump = false;
-				velocity.Y = JumpForce * 1.3f;
-				velocity.X = -wallDirection * RunSpeed * 2.2f;
+
+				velocity.Y = JumpForce * 1.5f;
+				velocity.X = -wallDirection * RunSpeed;
+
+				_jumpBuffer.Stop();
+				_wallJumpTimer.Start();
 			}
 
 			// Coyote time
@@ -199,8 +267,47 @@ public partial class Player : CharacterBody2D
 
 		}
 
-		velocity = HandleGeneralJump(velocity, canWallJump);
+		if (_wallJumpTimer.TimeLeft > 0.0f)
+		{
+			velocity.X = -_lastWallJumpDirection * RunSpeed * 2.2f;
+		}
+
+		velocity = HandleGeneralJump(velocity);
 		
 		return velocity;
+	}
+
+	public List<Strikable> GetStruckObjects()
+	{
+		List<Strikable> objects = [];
+
+		foreach (Strikable obj in _strikableDetector.GetOverlappingAreas()) 
+		{
+			objects.Add(obj);
+		}
+
+		return objects;
+	}
+
+	public void OnStrikableDetectorEntered(Area2D area)
+	{	
+		Strikable strikable = (Strikable)area;
+
+		if (!strikable.Enabled || !strikable.HitByDive)
+		{
+			return;
+		}
+
+		if (strikable.InterruptDive)
+		{	
+			StateMachine.ChangeState("Physics");
+			Velocity = new Vector2(0.0f, -850.0f);
+		}
+		
+		strikable.OnDive(this);
+
+		// Diving will have moved forwards. Cancel it out by moving backwards by one frame's worth.
+		MoveAndCollide(new Vector2(-Velocity.X, 0.0f) / 60.0f);
+
 	}
 }
