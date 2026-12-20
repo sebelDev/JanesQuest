@@ -8,6 +8,9 @@ using System.Threading.Tasks;
 public partial class Player : CharacterBody2D
 {
 
+	[Signal]
+	public delegate void DiedEventHandler();
+
 	// Speed when moving horizontally.
 	public const float RunSpeed = 360.0f;
 
@@ -41,6 +44,8 @@ public partial class Player : CharacterBody2D
 
 	[Export]
 	public bool HasSkateboard = true;
+
+	public bool IsWallSliding = false;
 
 	// Onready.
 	public StateMachine StateMachine;
@@ -93,6 +98,19 @@ public partial class Player : CharacterBody2D
 	{
 		AudioStreamPlayer2D sound = GetNodeOrNull<AudioStreamPlayer2D>("Sounds/" + name);
 		sound?.Play();
+	}
+
+	// Plays an animation.
+	public void PlayAnimation(string name)
+	{
+		Sprite.Play(name);
+		// This function would use the spear variant automatically.
+		// But this game doesn't have spears yet
+	}
+
+	public bool IsPlayingAnimation(string name)
+	{
+		return Sprite.Animation == name;
 	}
 
 	// Returns the direction of the slidable wall to the side of the player.
@@ -194,6 +212,7 @@ public partial class Player : CharacterBody2D
 		// Reset vertical velocity on the groumd.
 		if (IsOnFloor())
 		{
+			IsWallSliding = false;
 			velocity.Y = Mathf.Min(0.0f, velocity.Y);
 
 			if ((!Controller.IsActionPressed("jump")) || _jumpBuffer.TimeLeft > 0.0f)
@@ -207,12 +226,14 @@ public partial class Player : CharacterBody2D
 			
 			// Wall sliding. Apply less gravity when the player is clinging to a wall.
 			int direction = Mathf.Sign(Controller.GetAxis("left", "right"));
-			if (canWallJump && wallDirection == direction)
+			if (canWallJump && wallDirection == direction && _jumpTimer.TimeLeft <= 0.0f)
 			{
+				IsWallSliding = true;
 				velocity = ApplyWallGravity(velocity, delta);
 			}
 			else
 			{			
+				IsWallSliding = false;
 				velocity = ApplyGeneralGravity(velocity, delta);
 			}
 
@@ -309,5 +330,13 @@ public partial class Player : CharacterBody2D
 		// Diving will have moved forwards. Cancel it out by moving backwards by one frame's worth.
 		MoveAndCollide(new Vector2(-Velocity.X, 0.0f) / 60.0f);
 
+	}
+
+	// Death.
+	public void Die()
+	{
+		GD.Print("Player died!");
+		StateMachine.ChangeState("");
+		EmitSignal(SignalName.Died);
 	}
 }

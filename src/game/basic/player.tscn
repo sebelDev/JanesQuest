@@ -20,18 +20,183 @@ streams_count = 2
 stream_0/stream = ExtResource("9_m8dmd")
 stream_1/stream = ExtResource("10_kecp7")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7hx2"]
+atlas = ExtResource("7_pra4n")
+region = Rect2(5760, 4720, 1920, 2360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hsjlc"]
+atlas = ExtResource("7_pra4n")
+region = Rect2(3840, 2360, 1920, 2360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pi4pe"]
+atlas = ExtResource("7_pra4n")
+region = Rect2(5760, 2360, 1920, 2360)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_m8dmd"]
 atlas = ExtResource("7_pra4n")
 region = Rect2(0, 0, 1920, 2360)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_kecp7"]
+atlas = ExtResource("7_pra4n")
+region = Rect2(1920, 2360, 1920, 2360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6m28"]
+atlas = ExtResource("7_pra4n")
+region = Rect2(3840, 0, 1920, 2360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ctkpp"]
+atlas = ExtResource("7_pra4n")
+region = Rect2(1920, 0, 1920, 2360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1wxe7"]
+atlas = ExtResource("7_pra4n")
+region = Rect2(0, 4720, 1920, 2360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xp453"]
+atlas = ExtResource("7_pra4n")
+region = Rect2(1920, 4720, 1920, 2360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20dyh"]
+atlas = ExtResource("7_pra4n")
+region = Rect2(3840, 4720, 1920, 2360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xitgc"]
+atlas = ExtResource("7_pra4n")
+region = Rect2(7680, 4720, 1920, 2360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1nmkg"]
+atlas = ExtResource("7_pra4n")
+region = Rect2(7680, 7080, 1920, 2360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y3xep"]
+atlas = ExtResource("7_pra4n")
+region = Rect2(5760, 7080, 1920, 2360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_issjf"]
+atlas = ExtResource("7_pra4n")
+region = Rect2(3840, 7080, 1920, 2360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1u3t1"]
+atlas = ExtResource("7_pra4n")
+region = Rect2(1920, 7080, 1920, 2360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8uk7"]
+atlas = ExtResource("7_pra4n")
+region = Rect2(7680, 0, 1920, 2360)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_lltun"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m7hx2")
+}],
+"loop": 1,
+"name": &"dive",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_hsjlc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pi4pe")
+}],
+"loop": 0,
+"name": &"fall",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_m8dmd")
 }],
 "loop": 1,
 "name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kecp7")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q6m28")
+}],
+"loop": 1,
+"name": &"lookdown",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ctkpp")
+}],
+"loop": 1,
+"name": &"lookup",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1wxe7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xp453")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20dyh")
+}],
+"loop": 2,
+"name": &"run",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xitgc")
+}],
+"loop": 1,
+"name": &"skate",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1nmkg")
+}],
+"loop": 1,
+"name": &"skate_fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y3xep")
+}],
+"loop": 1,
+"name": &"skate_jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_issjf")
+}],
+"loop": 1,
+"name": &"skate_lean",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1u3t1")
+}],
+"loop": 1,
+"name": &"skate_lookup",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r8uk7")
+}],
+"loop": 1,
+"name": &"wallslide",
 "speed": 5.0
 }]
 
@@ -69,7 +234,6 @@ States = {
 "Physics": NodePath("Physics"),
 "Skating": NodePath("Skating")
 }
-_initialState = "Physics"
 
 [node name="Physics" parent="StateMachine" unique_id=1594625458 node_paths=PackedStringArray("_player", "StateMachine") instance=ExtResource("4_ekn2o")]
 script = ExtResource("6_5xba0")
@@ -123,12 +287,12 @@ position = Vector2(0, -35)
 shape = SubResource("CapsuleShape2D_vimay")
 
 [node name="WallRayR" type="RayCast2D" parent="." unique_id=1097672737]
-position = Vector2(0, -35)
+position = Vector2(0, -56)
 target_position = Vector2(16, 0)
 collision_mask = 8
 
 [node name="WallRayL" type="RayCast2D" parent="." unique_id=1826438842]
-position = Vector2(0, -35)
+position = Vector2(0, -56)
 target_position = Vector2(-16, 0)
 collision_mask = 8
 

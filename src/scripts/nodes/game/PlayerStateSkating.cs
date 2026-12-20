@@ -38,7 +38,7 @@ public partial class PlayerStateSkating : State
 		velocity.X = Mathf.MoveToward(velocity.X, targetSpeed, Player.Acceleration * (float)delta / 2.0f);
 		velocity = _player.ApplyGeneralVerticalPhysics(velocity, delta, true);
 
-		// Cancel if the player dived during the function called above
+		// Cancel if the player dived during the function called above. (However this can cause a single frame of movement to be cancelled)
 		if (StateMachine.CurrentStateName != "Skating")
 		{
 			return;
@@ -50,6 +50,34 @@ public partial class PlayerStateSkating : State
 		if (_player.IsOnWall() || Mathf.IsZeroApprox(_player.Velocity.X))
 		{
 			StateMachine.ChangeState("Physics");
+			return;
+		}
+
+		if (_player.IsOnFloor())
+		{	
+			if (targetSpeed == 0.0f)
+			{
+				_player.PlayAnimation("skate_fall");
+			}
+			else if (!Mathf.IsEqualApprox(_player.Velocity.X, targetSpeed))
+			{
+				_player.PlayAnimation("skate_lean");
+			}
+			else
+			{
+				_player.PlayAnimation("skate");
+			}
+		}
+		else
+		{
+			if (_player.Velocity.Y > 0.0f)
+			{
+				_player.PlayAnimation("skate_fall");
+			}
+			else
+			{
+				_player.PlayAnimation("skate_jump");
+			}
 		}
 	}
 }

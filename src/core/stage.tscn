@@ -1,21 +1,32 @@
 [gd_scene format=3 uid="uid://d3wg4larrni7m"]
 
-[ext_resource type="Script" uid="uid://bvkrdnk2wha5f" path="res://src/core/Stage.cs" id="1_s7hv1"]
+[ext_resource type="Script" uid="uid://bvkrdnk2wha5f" path="res://src/scripts/nodes/core/Stage.cs" id="1_s7hv1"]
 [ext_resource type="PackedScene" uid="uid://b825v0eyvp3s8" path="res://src/content/jq/levels/test_level.tscn" id="2_mlrf1"]
+[ext_resource type="Script" uid="uid://d4nsox1p013ff" path="res://src/scripts/classes/LevelMetadata.cs" id="3_baofn"]
+[ext_resource type="Script" uid="uid://d02byyrqchkth" path="res://src/scripts/classes/LevelSequence.cs" id="4_iwiuh"]
 [ext_resource type="PackedScene" uid="uid://brhd1pqlikle6" path="res://src/game/basic/player.tscn" id="4_mlrf1"]
 [ext_resource type="PackedScene" uid="uid://m8ukmhileaqq" path="res://src/utils/controller.tscn" id="5_aixoj"]
+
+[sub_resource type="Resource" id="Resource_aixoj"]
+script = ExtResource("3_baofn")
+LevelScene = ExtResource("2_mlrf1")
+metadata/_custom_type_script = "uid://d4nsox1p013ff"
+
+[sub_resource type="Resource" id="Resource_mlrf1"]
+script = ExtResource("4_iwiuh")
+Levels = Array[Object]([SubResource("Resource_aixoj")])
+metadata/_custom_type_script = "uid://d02byyrqchkth"
 
 [node name="Stage" type="CanvasGroup" unique_id=1236913319]
 editor_description = "Scene running the main game."
 script = ExtResource("1_s7hv1")
+LevelSequence = SubResource("Resource_mlrf1")
 
 [node name="Controller" parent="." unique_id=1552469742 instance=ExtResource("5_aixoj")]
 
-[node name="Level" parent="." unique_id=2053912208 instance=ExtResource("2_mlrf1")]
-
 [node name="Player" parent="." unique_id=1478928154 node_paths=PackedStringArray("Controller") instance=ExtResource("4_mlrf1")]
 unique_name_in_owner = true
-position = Vector2(240, 880)
+z_index = 5
 Controller = NodePath("../Controller")
 
 [node name="Camera" type="Camera2D" parent="Player" unique_id=414999972]
@@ -24,3 +35,5 @@ limit_top = 0
 limit_right = 1920
 limit_bottom = 1080
 editor_draw_limits = true
+
+[connection signal="Died" from="Player" to="." method="OnPlayerDied"]

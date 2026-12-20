@@ -49,14 +49,16 @@ public partial class StateMachine : Node
 	// If it exists, call the StateProcess method of the current state
 	public override void _Process(double delta)
 	{	
-		State CurrentState = States[CurrentStateName];
+		State CurrentState;
+		States.TryGetValue(CurrentStateName, out CurrentState);
 		CurrentState?.StateProcess(delta);
 	}
 
 	// If it exists, call the StatePhysicsProcess method of the current state
 	public override void _PhysicsProcess(double delta)
 	{
-		State CurrentState = States[CurrentStateName];
+		State CurrentState;
+		States.TryGetValue(CurrentStateName, out CurrentState);
 		CurrentState?.StatePhysicsProcess(delta);
 	}
 }

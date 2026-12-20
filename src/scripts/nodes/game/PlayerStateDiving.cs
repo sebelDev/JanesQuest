@@ -35,6 +35,7 @@ public partial class PlayerStateDiving : State
 
 		Vector2 velocity = new Vector2(_currentDirection * _diveSpeed, _diveSpeed);
 
+		_player.PlayAnimation("dive");
 		_player.Velocity = velocity;
 		_player.MoveAndSlide();
 

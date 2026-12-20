@@ -13,8 +13,6 @@ public partial class PlayerStatePhysics : State
 	#nullable enable
 	public override void OnStateEntered(string lastState, Variant? flags = null)
 	{
-		//flags = (Dictionary)flags;
-
 		_player.SetCollisionMaskValue(2, false);
 	}
 	#nullable disable
@@ -40,6 +38,59 @@ public partial class PlayerStatePhysics : State
 		_player.Velocity = velocity;
 		_player.MoveAndSlide();
 
+		Animate();
+
+	}
+
+	private void Animate()
+	{
+		if (_player.IsWallSliding)
+		{
+			_player.PlayAnimation("wallslide");
+			return;
+		}
+
+		if (_player.IsOnFloor())
+		{
+			if (Mathf.Abs(_player.Velocity.X) > 0.0f)
+			{
+				if (!_player.IsPlayingAnimation("run"))
+				{
+					_player.PlayAnimation("run");
+				}
+			}
+			else
+			{
+				int verticalAxis = Mathf.Sign(_player.Controller.GetAxis("down", "up"));
+
+				if (verticalAxis == 1)
+				{
+					_player.PlayAnimation("lookup");
+				}
+				else if (verticalAxis == -1)
+				{
+					_player.PlayAnimation("lookdown");
+				}
+				else
+				{
+					_player.PlayAnimation("idle");
+				}
+			}
+		}
+		else
+		{
+			if (_player.Velocity.Y > 0.0f)
+			{
+				if (!_player.IsPlayingAnimation("fall"))
+				{
+					_player.PlayAnimation("fall");
+				}
+			}
+			else
+			{
+				_player.PlayAnimation("jump");
+			}
+		}
 	}
 
 	#nullable enable
