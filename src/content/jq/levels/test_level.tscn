@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://brv3pb70jhlf0" path="res://src/scripts/nodes/core/Level.cs" id="1_777l4"]
 [ext_resource type="PackedScene" uid="uid://31ogju2fyepp" path="res://src/game/mechanics/jq/bouncer.tscn" id="3_bhjvl"]
-[ext_resource type="PackedScene" uid="uid://dj4fo1ec2tct7" path="res://src/game/components/killzone.tscn" id="4_777l4"]
 [ext_resource type="Texture2D" uid="uid://wlf0wkw25hca" path="res://assets/sprites/placeholder/tiles.png" id="4_gaixj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s7hv1"]
@@ -23,12 +22,9 @@ texture_region_size = Vector2i(80, 80)
 tile_size = Vector2i(80, 80)
 physics_layer_0/collision_layer = 9
 physics_layer_0/collision_mask = 0
-physics_layer_1/collision_layer = 2
+physics_layer_1/collision_layer = 66
 physics_layer_1/collision_mask = 0
 sources/1 = SubResource("TileSetAtlasSource_s7hv1")
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_m8dmd"]
-radius = 149.64
 
 [node name="Level" type="Node2D" unique_id=2053912208 node_paths=PackedStringArray("SpawnPoint", "Terrain")]
 script = ExtResource("1_777l4")
@@ -45,9 +41,3 @@ position = Vector2(240, 880)
 [node name="Bouncer" parent="." unique_id=558509703 instance=ExtResource("3_bhjvl")]
 position = Vector2(1320, 720)
 Radius = 60.0
-
-[node name="Killzone" parent="." unique_id=752997970 instance=ExtResource("4_777l4")]
-position = Vector2(720, 680)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=189363144]
-shape = SubResource("CircleShape2D_m8dmd")

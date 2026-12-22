@@ -22,6 +22,14 @@ editor_description = "Scene running the main game."
 script = ExtResource("1_s7hv1")
 LevelSequence = SubResource("Resource_mlrf1")
 
+[node name="ReloadTimer" type="Timer" parent="." unique_id=1145895904]
+wait_time = 0.5
+one_shot = true
+
+[node name="PlayerResetTimer" type="Timer" parent="." unique_id=454588469]
+wait_time = 0.3
+one_shot = true
+
 [node name="Controller" parent="." unique_id=1552469742 instance=ExtResource("5_aixoj")]
 
 [node name="Player" parent="." unique_id=1478928154 node_paths=PackedStringArray("Controller") instance=ExtResource("4_mlrf1")]
@@ -30,10 +38,13 @@ z_index = 5
 Controller = NodePath("../Controller")
 
 [node name="Camera" type="Camera2D" parent="Player" unique_id=414999972]
+zoom = Vector2(1.5, 1.5)
 limit_left = 0
 limit_top = 0
 limit_right = 1920
 limit_bottom = 1080
 editor_draw_limits = true
 
+[connection signal="timeout" from="ReloadTimer" to="." method="OnReloadTimeout" flags=3]
+[connection signal="timeout" from="PlayerResetTimer" to="." method="OnPlayerResetTimeout" flags=3]
 [connection signal="Died" from="Player" to="." method="OnPlayerDied"]

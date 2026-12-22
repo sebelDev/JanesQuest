@@ -65,7 +65,14 @@ public partial class PlayerStateSkating : State
 			}
 			else
 			{
-				_player.PlayAnimation("skate");
+				if (_player.Controller.IsActionPressed("up"))
+				{
+					_player.PlayAnimation("skate_lookup");
+				}
+				else
+				{
+					_player.PlayAnimation("skate");
+				}
 			}
 		}
 		else

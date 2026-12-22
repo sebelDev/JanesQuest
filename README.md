@@ -1,6 +1,6 @@
 # Jane's Quest
-Repository for Jane's Quest, a platformer game planned to be made in the mono version of Godot Game Engine.
-Currently mostly empty besides a folder structure and a few old assets.
+Repository for Jane's Quest, a platformer game to be made in the mono version of Godot Game Engine and written in C#.
+Currently not so empty.
 
 ## Credits
 Made in [Godot Game Engine](https://godotengine.org/) (mono)

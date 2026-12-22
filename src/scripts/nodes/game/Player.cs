@@ -11,6 +11,9 @@ public partial class Player : CharacterBody2D
 	[Signal]
 	public delegate void DiedEventHandler();
 
+	[Signal]
+	public delegate void LandedOnFloorEventHandler();
+
 	// Speed when moving horizontally.
 	public const float RunSpeed = 360.0f;
 
@@ -47,9 +50,15 @@ public partial class Player : CharacterBody2D
 
 	public bool IsWallSliding = false;
 
+	private bool _wasOnFloor = true;
+
 	// Onready.
 	public StateMachine StateMachine;
 
+	// Onready.
+	public CollisionShape2D CollisionShape;
+
+	// Onready.
 	public AnimatedSprite2D Sprite;
 
 	// Onready. Used to detect walls on the left for wall jumps.
@@ -83,6 +92,7 @@ public partial class Player : CharacterBody2D
 		StateMachine = GetNode<StateMachine>("StateMachine");
 		WallRayL = GetNode<RayCast2D>("WallRayL");
 		WallRayR = GetNode<RayCast2D>("WallRayR");
+		CollisionShape = GetNode<CollisionShape2D>("CollisionShape");
 		Sprite = GetNode<AnimatedSprite2D>("Sprite");
 
 		_groundRay = GetNode<RayCast2D>("GroundRay");
@@ -212,6 +222,12 @@ public partial class Player : CharacterBody2D
 		// Reset vertical velocity on the groumd.
 		if (IsOnFloor())
 		{
+
+			if (!_wasOnFloor)
+			{
+				EmitSignal(SignalName.LandedOnFloor);
+			}
+
 			IsWallSliding = false;
 			velocity.Y = Mathf.Min(0.0f, velocity.Y);
 
@@ -226,7 +242,7 @@ public partial class Player : CharacterBody2D
 			
 			// Wall sliding. Apply less gravity when the player is clinging to a wall.
 			int direction = Mathf.Sign(Controller.GetAxis("left", "right"));
-			if (canWallJump && wallDirection == direction && _jumpTimer.TimeLeft <= 0.0f)
+			if (canWallJump && wallDirection == direction && velocity.Y >= 0.0f)
 			{
 				IsWallSliding = true;
 				velocity = ApplyWallGravity(velocity, delta);
@@ -295,6 +311,7 @@ public partial class Player : CharacterBody2D
 
 		velocity = HandleGeneralJump(velocity);
 		
+		_wasOnFloor = IsOnFloor();
 		return velocity;
 	}
 
@@ -336,7 +353,32 @@ public partial class Player : CharacterBody2D
 	public void Die()
 	{
 		GD.Print("Player died!");
-		StateMachine.ChangeState("");
+		StateMachine.ChangeState("Death");
 		EmitSignal(SignalName.Died);
+	}
+
+	// Die when touching a killzone
+	private void OnKillzoneDetectorEntered(Node2D body)
+	{
+		GD.Print(body);
+		Die();
+	}
+
+	// Play the footstep sound during the run animation
+	private void OnSpriteFrameChanged()
+	{
+		if (IsPlayingAnimation("run") && Sprite.IsPlaying())
+		{
+			if (Sprite.Frame == 1)
+			{
+				PlaySound("PlayerFootstep");
+			}
+		}
+	}
+
+	// Play a footstep sound whenever the player lands on the floor
+	private void OnLanded()
+	{
+		PlaySound("PlayerFootstep");
 	}
 }
