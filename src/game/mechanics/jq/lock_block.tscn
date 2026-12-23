@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cqmgs6so1hg2k"]
+
+[ext_resource type="Texture2D" uid="uid://dju6me1ki5ysv" path="res://assets/sprites/game/mechanics/t_g_mech_circlelock_0.png" id="1_cjij0"]
+[ext_resource type="Script" uid="uid://yia68uyymuwp" path="res://src/scripts/nodes/game/LockBlock.cs" id="1_p6pqv"]
+[ext_resource type="Texture2D" uid="uid://dvngr411103x7" path="res://assets/sprites/game/mechanics/t_g_mech_lockblock.png" id="2_jgjvs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cjij0"]
+resource_local_to_scene = true
+size = Vector2(240, 240)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hsjlc"]
+friction = 0.1
+bounce = 0.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hne5y"]
+radius = 24.020824
+
+[node name="LockBlock" type="StaticBody2D" unique_id=1689753568]
+script = ExtResource("1_p6pqv")
+Size = Vector2i(240, 240)
+
+[node name="BlockSprite" type="NinePatchRect" parent="." unique_id=1085217887]
+offset_left = -120.0
+offset_top = -120.0
+offset_right = 120.0
+offset_bottom = 120.0
+texture = ExtResource("2_jgjvs")
+patch_margin_left = 80
+patch_margin_top = 80
+patch_margin_right = 80
+patch_margin_bottom = 80
+
+[node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=2006528485]
+shape = SubResource("RectangleShape2D_cjij0")
+
+[node name="LockBody" type="RigidBody2D" parent="." unique_id=1219706889]
+process_mode = 4
+collision_layer = 0
+physics_material_override = SubResource("PhysicsMaterial_hsjlc")
+angular_velocity = 1.5707964
+angular_damp_mode = 1
+
+[node name="Sprite" type="Sprite2D" parent="LockBody" unique_id=248169109]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_cjij0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LockBody" unique_id=656848656]
+position = Vector2(0, 12)
+shape = SubResource("CircleShape2D_hne5y")

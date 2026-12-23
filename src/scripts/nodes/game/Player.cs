@@ -244,6 +244,10 @@ public partial class Player : CharacterBody2D
 			int direction = Mathf.Sign(Controller.GetAxis("left", "right"));
 			if (canWallJump && wallDirection == direction && velocity.Y >= 0.0f)
 			{
+				if (!IsWallSliding)
+				{
+					PlaySound("PlayerGripWall");
+				}
 				IsWallSliding = true;
 				velocity = ApplyWallGravity(velocity, delta);
 			}
@@ -256,9 +260,13 @@ public partial class Player : CharacterBody2D
 			// Jump buffer. Allows regular jumps and wall jumps.
 			if (Controller.IsActionJustPressed("jump"))
 			{	
+				
+				GD.Print("Pressed jump in midair");
 
 				if (allowDive && !((_groundRay.IsColliding() && velocity.Y > 0.0f) || canWallJump || _coyoteTimer.TimeLeft > 0.0f))
 				{	
+					
+					GD.Print("Dive!");
 
 					if (direction == 0)
 					{
@@ -271,7 +279,7 @@ public partial class Player : CharacterBody2D
 				}
 				
 				_jumpBuffer.Start();
-				GD.Print("jump buffer jump");
+				GD.Print("Buffer jump!");
 			}
 
 			// Wall jump.
@@ -290,6 +298,7 @@ public partial class Player : CharacterBody2D
 
 				velocity.Y = JumpForce * 1.5f;
 				velocity.X = -wallDirection * RunSpeed;
+				PlaySound("PlayerGripWall");
 
 				_jumpBuffer.Stop();
 				_wallJumpTimer.Start();

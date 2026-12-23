@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b4sodrh3rkg4m"]
+
+[ext_resource type="Script" uid="uid://c6cg8nn774w6" path="res://src/scripts/nodes/game/Key.cs" id="1_vg8ku"]
+[ext_resource type="Texture2D" uid="uid://dpowkiodweed3" path="res://assets/sprites/game/mechanics/t_g_mech_circlekey.png" id="2_hyu6p"]
+[ext_resource type="AudioStream" uid="uid://cmumsp30hipph" path="res://assets/audio/soundfx/game/mechanics/s_g_mech_key_collect.mp3" id="3_hyu6p"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vg8ku"]
+radius = 45.0
+
+[node name="Key" type="Area2D" unique_id=1517100258]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("1_vg8ku")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2132144305]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_hyu6p")
+
+[node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1014656004]
+shape = SubResource("CircleShape2D_vg8ku")
+
+[node name="CollectSound" type="AudioStreamPlayer2D" parent="." unique_id=521506639]
+stream = ExtResource("3_hyu6p")
+bus = &"DiegeticSound"
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered" flags=7]

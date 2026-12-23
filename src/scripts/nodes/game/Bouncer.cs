@@ -25,7 +25,7 @@ public partial class Bouncer : Strikable
 		CircleShape2D shape = (CircleShape2D)_collisionShape.Shape;
 		shape.Radius = Radius;
 
-		float scale = Radius / 40.0f;
+		float scale = Radius / 90.0f;
 		_sprite.Scale = new Vector2(scale, scale);
 	}
 

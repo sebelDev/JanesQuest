@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bafqrffsm70ms" path="res://src/game/components/strikable.tscn" id="1_j0lsg"]
 [ext_resource type="Script" uid="uid://cygpwstejyu6g" path="res://src/scripts/nodes/game/Bouncer.cs" id="2_ptd7l"]
-[ext_resource type="Texture2D" uid="uid://81ttvyf6wa8l" path="res://assets/sprites/placeholder/bouncer.png" id="3_d5gxm"]
+[ext_resource type="Texture2D" uid="uid://jk208es06nnc" path="res://assets/sprites/game/mechanics/t_g_mech_bouncer.png" id="4_nr5cr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_j0lsg"]
 resource_local_to_scene = true
@@ -13,8 +13,10 @@ script = ExtResource("2_ptd7l")
 Radius = 40.0
 InterruptDive = false
 
-[node name="CollisionShape" type="CollisionShape2D" parent="." index="0" unique_id=1799726382]
-shape = SubResource("CircleShape2D_j0lsg")
+[node name="Sprite" type="Sprite2D" parent="." index="0" unique_id=33394010]
+scale = Vector2(0.44444445, 0.44444445)
+texture = ExtResource("4_nr5cr")
+offset = Vector2(-6, 0)
 
-[node name="Sprite" type="Sprite2D" parent="." index="1" unique_id=1470821597]
-texture = ExtResource("3_d5gxm")
+[node name="CollisionShape" type="CollisionShape2D" parent="." index="1" unique_id=1799726382]
+shape = SubResource("CircleShape2D_j0lsg")

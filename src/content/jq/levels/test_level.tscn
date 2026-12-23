@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://brv3pb70jhlf0" path="res://src/scripts/nodes/core/Level.cs" id="1_777l4"]
 [ext_resource type="PackedScene" uid="uid://31ogju2fyepp" path="res://src/game/mechanics/jq/bouncer.tscn" id="3_bhjvl"]
+[ext_resource type="PackedScene" uid="uid://cqmgs6so1hg2k" path="res://src/game/mechanics/jq/lock_block.tscn" id="4_777l4"]
 [ext_resource type="Texture2D" uid="uid://wlf0wkw25hca" path="res://assets/sprites/placeholder/tiles.png" id="4_gaixj"]
+[ext_resource type="PackedScene" uid="uid://b4sodrh3rkg4m" path="res://src/game/mechanics/jq/key.tscn" id="5_6sjvw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s7hv1"]
 texture = ExtResource("4_gaixj")
@@ -41,3 +43,11 @@ position = Vector2(240, 880)
 [node name="Bouncer" parent="." unique_id=558509703 instance=ExtResource("3_bhjvl")]
 position = Vector2(1320, 720)
 Radius = 60.0
+
+[node name="LockBlock" parent="." unique_id=1689753568 instance=ExtResource("4_777l4")]
+position = Vector2(160, 480)
+Size = Vector2i(160, 160)
+
+[node name="Key" parent="." unique_id=1517100258 node_paths=PackedStringArray("Lock") instance=ExtResource("5_6sjvw")]
+position = Vector2(1760, 480)
+Lock = NodePath("../LockBlock")
