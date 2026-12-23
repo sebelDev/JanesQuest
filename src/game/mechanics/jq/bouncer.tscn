@@ -3,10 +3,20 @@
 [ext_resource type="PackedScene" uid="uid://bafqrffsm70ms" path="res://src/game/components/strikable.tscn" id="1_j0lsg"]
 [ext_resource type="Script" uid="uid://cygpwstejyu6g" path="res://src/scripts/nodes/game/Bouncer.cs" id="2_ptd7l"]
 [ext_resource type="Texture2D" uid="uid://jk208es06nnc" path="res://assets/sprites/game/mechanics/t_g_mech_bouncer.png" id="4_nr5cr"]
+[ext_resource type="AudioStream" uid="uid://fs37r6vutg6b" path="res://assets/audio/soundfx/game/mechanics/s_g_mech_bouncer_hit_0.wav" id="4_vf1b8"]
+[ext_resource type="AudioStream" uid="uid://urvmy1ostjuj" path="res://assets/audio/soundfx/game/mechanics/s_g_mech_bouncer_hit_1.wav" id="5_ievj7"]
+[ext_resource type="AudioStream" uid="uid://bt6bq48aekh13" path="res://assets/audio/soundfx/game/mechanics/s_g_mech_bouncer_hit_2.wav" id="6_hwvo2"]
+[ext_resource type="AudioStream" uid="uid://cmoll3cltk8pa" path="res://assets/audio/soundfx/game/mechanics/s_g_mech_bouncer_metal.wav" id="7_hwvo2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_j0lsg"]
 resource_local_to_scene = true
 radius = 40.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ievj7"]
+streams_count = 3
+stream_0/stream = ExtResource("4_vf1b8")
+stream_1/stream = ExtResource("5_ievj7")
+stream_2/stream = ExtResource("6_hwvo2")
 
 [node name="Bouncer" unique_id=558509703 instance=ExtResource("1_j0lsg")]
 script = ExtResource("2_ptd7l")
@@ -20,3 +30,11 @@ offset = Vector2(-6, 0)
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." index="1" unique_id=1799726382]
 shape = SubResource("CircleShape2D_j0lsg")
+
+[node name="HitSound" type="AudioStreamPlayer2D" parent="." index="2" unique_id=360301961]
+stream = SubResource("AudioStreamRandomizer_ievj7")
+bus = &"DiegeticSound"
+
+[node name="MetalSound" type="AudioStreamPlayer2D" parent="." index="3" unique_id=1210784870]
+stream = ExtResource("7_hwvo2")
+bus = &"DiegeticSound"

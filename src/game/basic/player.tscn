@@ -11,10 +11,12 @@
 [ext_resource type="AudioStream" uid="uid://c7uhf4dy2iv3r" path="res://assets/audio/soundfx/game/player/s_g_player_jump.wav" id="7_uuasp"]
 [ext_resource type="Script" uid="uid://dgeefmy45yta3" path="res://src/scripts/nodes/game/PlayerStateSkating.cs" id="8_pra4n"]
 [ext_resource type="AudioStream" uid="uid://bkl1375q3gkb4" path="res://assets/audio/soundfx/game/player/skate/s_g_skate_land_0.wav" id="8_uqibp"]
+[ext_resource type="Script" uid="uid://cr5j1f1hmm5bg" path="res://src/scripts/nodes/game/PlayerStateWalkOffscreen.cs" id="8_xp453"]
 [ext_resource type="AudioStream" uid="uid://dmqa8nin4m0qi" path="res://assets/audio/soundfx/game/player/s_g_player_step_rock.wav" id="9_hsjlc"]
 [ext_resource type="AudioStream" uid="uid://bvd4m385d8a7m" path="res://assets/audio/soundfx/game/player/skate/s_g_skate_roll_0.wav" id="9_m8dmd"]
 [ext_resource type="AudioStream" uid="uid://cqw8neq17v3jd" path="res://assets/audio/soundfx/game/player/s_g_player_gripwall.wav" id="9_pi4pe"]
 [ext_resource type="AudioStream" uid="uid://d1iuh2t5odrhw" path="res://assets/audio/soundfx/game/player/skate/s_g_skate_roll_1.wav" id="10_kecp7"]
+[ext_resource type="AudioStream" uid="uid://ccent7mculeu1" path="res://assets/audio/soundfx/game/player/s_g_skate_dive.wav" id="14_1wxe7"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_kecp7"]
 random_pitch = 1.4142135
@@ -258,7 +260,8 @@ States = {
 "Death": NodePath("Death"),
 "Diving": NodePath("Diving"),
 "Physics": NodePath("Physics"),
-"Skating": NodePath("Skating")
+"Skating": NodePath("Skating"),
+"WalkOffscreen": NodePath("WalkOffscreen")
 }
 
 [node name="Physics" parent="StateMachine" unique_id=1594625458 node_paths=PackedStringArray("_player", "StateMachine") instance=ExtResource("4_ekn2o")]
@@ -278,6 +281,11 @@ StateMachine = NodePath("..")
 
 [node name="Death" parent="StateMachine" unique_id=1519451331 node_paths=PackedStringArray("_player", "StateMachine") instance=ExtResource("4_ekn2o")]
 script = ExtResource("5_kecp7")
+_player = NodePath("../..")
+StateMachine = NodePath("..")
+
+[node name="WalkOffscreen" parent="StateMachine" unique_id=2061274220 node_paths=PackedStringArray("_player", "StateMachine") instance=ExtResource("4_ekn2o")]
+script = ExtResource("8_xp453")
 _player = NodePath("../..")
 StateMachine = NodePath("..")
 
@@ -312,11 +320,17 @@ stream = SubResource("AudioStreamRandomizer_lltun")
 max_polyphony = 3
 bus = &"DiegeticSound"
 
+[node name="SkateDive" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1809364687]
+position = Vector2(-22, -1)
+stream = ExtResource("14_1wxe7")
+max_polyphony = 3
+bus = &"DiegeticSound"
+
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=787833230]
 position = Vector2(0, -44)
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_lltun")
-animation = &"idle"
+animation = &"wallslide"
 autoplay = "idle"
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1430486369]

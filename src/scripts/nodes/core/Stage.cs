@@ -31,6 +31,8 @@ public partial class Stage : CanvasGroup
 	{
 		Player.Velocity = Vector2.Zero;
 		Player.StateMachine.ChangeState("");
+		Player.PlayAnimation("idle");
+		Player.SetCollisionLayerValue(3, false);
 
 		if (_currentLevelScene != null)
 		{
@@ -50,11 +52,18 @@ public partial class Stage : CanvasGroup
 
 		Level scene = levelMeta.LevelScene.Instantiate<Level>();
 		AddChild(scene);
+		scene.LevelComplete += OnLevelComplete;
 
 		Player.GlobalPosition = scene.SpawnPoint.GlobalPosition;
 
 		_currentLevelScene = scene;
 		_playerResetTimer.Start();
+	}
+
+	public void OnLevelComplete()
+	{
+		CurrentLevelIndex += 1;
+		_reloadTimer.Start(_reloadTimer.WaitTime * 2.0f);
 	}
 
 	public void OnPlayerDied()
@@ -78,6 +87,6 @@ public partial class Stage : CanvasGroup
 	public void OnPlayerResetTimeout()
 	{
 		Player.StateMachine.ChangeState("Physics");
-		Player.CollisionShape.Disabled = false;
+		Player.SetCollisionLayerValue(3, true);
 	}
 }

@@ -14,7 +14,7 @@ metadata/_custom_type_script = "uid://d4nsox1p013ff"
 
 [sub_resource type="Resource" id="Resource_mlrf1"]
 script = ExtResource("4_iwiuh")
-Levels = Array[Object]([SubResource("Resource_aixoj")])
+Levels = Array[Object]([SubResource("Resource_aixoj"), SubResource("Resource_aixoj")])
 metadata/_custom_type_script = "uid://d02byyrqchkth"
 
 [node name="Stage" type="CanvasGroup" unique_id=1236913319]

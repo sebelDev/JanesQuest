@@ -9,6 +9,12 @@ public partial class Bouncer : Strikable
 	// Onready.
 	private Sprite2D _sprite;
 
+	// Onready.
+	private AudioStreamPlayer2D _hitSound;
+
+	// Onready.
+	private AudioStreamPlayer2D _metalSound;
+
 	[Export]
 	public float Radius = 40.0f;
 
@@ -16,6 +22,8 @@ public partial class Bouncer : Strikable
     {
         _collisionShape = GetNode<CollisionShape2D>("CollisionShape");
 		_sprite = GetNode<Sprite2D>("Sprite");
+		_hitSound = GetNode<AudioStreamPlayer2D>("HitSound");
+		_metalSound = GetNode<AudioStreamPlayer2D>("MetalSound");
 
 		Update();
     }
@@ -35,7 +43,11 @@ public partial class Bouncer : Strikable
     }
 
     public override void OnDive(Player player)
-    {
+    {	
+
+		_hitSound.Play();
+		_metalSound.Play();
+
         player.StateMachine.ChangeState("Physics");
 		player.Velocity = new Vector2(0.0f, -1000.0f);
 

@@ -22,6 +22,8 @@ public partial class PlayerStateDiving : State
 		_player.SetCollisionMaskValue(2, true);
 
 		_player.SetStrikableMonitoring(true);
+
+		_player.PlaySound("SkateDive");
 	}
 
 	public override void StatePhysicsProcess(double delta)

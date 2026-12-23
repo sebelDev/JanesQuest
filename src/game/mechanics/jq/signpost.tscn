@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c2r0nwtaq5l7x"]
+
+[ext_resource type="Script" uid="uid://bly0uqb6lfswh" path="res://src/scripts/nodes/game/Signpost.cs" id="1_634ek"]
+[ext_resource type="Texture2D" uid="uid://c3hxrxow2s2wm" path="res://assets/sprites/placeholder/signpost.png" id="1_li184"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ag7my"]
+size = Vector2(80, 970)
+
+[node name="Signpost" type="Area2D" unique_id=1017243717]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("1_634ek")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2077382857]
+position = Vector2(0, -475)
+shape = SubResource("RectangleShape2D_ag7my")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2078179316]
+position = Vector2(0, -80)
+texture = ExtResource("1_li184")
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered" flags=7]

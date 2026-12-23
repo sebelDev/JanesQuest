@@ -111,8 +111,13 @@ public partial class Player : CharacterBody2D
 	}
 
 	// Plays an animation.
-	public void PlayAnimation(string name)
+	public void PlayAnimation(string name, bool forceRestart = false)
 	{
+		if (Sprite.IsPlaying() && Sprite.Animation == name && !forceRestart)
+		{
+			return;
+		}
+
 		Sprite.Play(name);
 		// This function would use the spear variant automatically.
 		// But this game doesn't have spears yet
