@@ -1,0 +1,81 @@
+[gd_scene format=4 uid="uid://bjglwwjgejmjb"]
+
+[ext_resource type="Script" uid="uid://brv3pb70jhlf0" path="res://src/scripts/nodes/core/Level.cs" id="1_38m0q"]
+[ext_resource type="Texture2D" uid="uid://wlf0wkw25hca" path="res://assets/sprites/placeholder/tiles.png" id="2_v4qhs"]
+[ext_resource type="PackedScene" uid="uid://31ogju2fyepp" path="res://src/game/mechanics/jq/bouncer.tscn" id="3_jm4lg"]
+[ext_resource type="PackedScene" uid="uid://c2r0nwtaq5l7x" path="res://src/game/mechanics/jq/signpost.tscn" id="6_cxex0"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s7hv1"]
+texture = ExtResource("2_v4qhs")
+texture_region_size = Vector2i(80, 80)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(40, -40, -40, -40, -40, 40, 40, 40)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, -20, -40, -20)
+1:0/0/physics_layer_0/polygon_0/one_way = true
+1:1/0 = 0
+1:1/0/physics_layer_1/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, -20, -40, -20)
+1:1/0/physics_layer_1/polygon_0/one_way = true
+0:1/0 = 0
+0:1/0/physics_layer_1/polygon_0/points = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+
+[sub_resource type="TileSet" id="TileSet_31j0i"]
+tile_size = Vector2i(80, 80)
+physics_layer_0/collision_layer = 9
+physics_layer_0/collision_mask = 0
+physics_layer_1/collision_layer = 66
+physics_layer_1/collision_mask = 0
+sources/1 = SubResource("TileSetAtlasSource_s7hv1")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d454l"]
+size = Vector2(265, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6cy6r"]
+size = Vector2(240, 1560)
+
+[node name="Level" type="Node2D" unique_id=2053912208 node_paths=PackedStringArray("SpawnPoint", "Terrain")]
+script = ExtResource("1_38m0q")
+SpawnPoint = NodePath("SpawnPoint")
+Terrain = NodePath("Terrain")
+
+[node name="Terrain" type="TileMapLayer" parent="." unique_id=1094110527]
+tile_map_data = PackedByteArray("AAAAAAMAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAAUAAQAAAAAAAAAAAAYAAQAAAAAAAAAAAAgAAQAAAAAAAAAAAAkAAQAAAAAAAAAAAA0AAQAAAAAAAAABAA0AAQAAAAAAAAACAA0AAQAAAAAAAAADAA0AAQAAAAAAAAAEAA0AAQAAAAAAAAAFAA0AAQAAAAAAAAAGAA0AAQAAAAAAAAAHAA0AAQAAAAAAAAAIAA0AAQAAAAAAAAAJAA0AAQAAAAAAAAAKAA0AAQAAAAAAAAALAA0AAQAAAAAAAAAMAA0AAQAAAAAAAAANAA0AAQAAAAAAAAAOAA0AAQAAAAAAAAAPAA0AAQAAAAAAAAAQAA0AAQAAAAAAAAARAA0AAQAAAAAAAAASAA0AAQAAAAAAAAATAA0AAQAAAAAAAAAUAA0AAQAAAAAAAAAVAA0AAQAAAAAAAAAWAA0AAQAAAAAAAAAXAA0AAQAAAAAAAAAAAAcAAQAAAAAAAAADAAYAAQAAAAAAAAADAAUAAQAAAAAAAAADAAQAAQAAAAAAAAADAAMAAQAAAAAAAAADAAcAAQAAAAAAAAABAAMAAQAAAAAAAAACAAMAAQAAAAAAAAACAAQAAQAAAAAAAAACAAUAAQAAAAAAAAABAAUAAQAAAAAAAAABAAQAAQAAAAAAAAABAAYAAQAAAAAAAAACAAYAAQAAAAAAAAACAAcAAQAAAAAAAAACAAgAAQAAAAAAAAACAAkAAQAAAAAAAAABAAkAAQAAAAAAAAABAAgAAQAAAAAAAAABAAcAAQAAAAAAAAADAAgAAQAAAAAAAAADAAkAAQAAAAAAAAAXAAgAAQAAAAAAAAAXAAkAAQAAAAAAAAAXAAoAAQAAAAAAAAAXAAsAAQAAAAAAAAAXAAwAAQAAAAAAAAAEAAkAAQABAAAAAAAFAAkAAQABAAAAAAAGAAkAAQABAAAAAAAEAAcAAQABAAAAAAAFAAcAAQABAAAAAAAGAAcAAQABAAAAAAAEAAUAAQABAAAAAAAFAAUAAQABAAAAAAAGAAUAAQABAAAAAAAEAAMAAQABAAAAAAAFAAMAAQABAAAAAAAGAAMAAQABAAAAAAA=")
+tile_set = SubResource("TileSet_31j0i")
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1376659371]
+position = Vector2(120, 240)
+
+[node name="Bouncer" parent="." unique_id=558509703 instance=ExtResource("3_jm4lg")]
+position = Vector2(1320, 720)
+Radius = 60.0
+
+[node name="Bouncer2" parent="." unique_id=1562125815 instance=ExtResource("3_jm4lg")]
+position = Vector2(1000, 480)
+Radius = 80.0
+
+[node name="Bouncer3" parent="." unique_id=673895073 instance=ExtResource("3_jm4lg")]
+position = Vector2(720, 800)
+Radius = 80.0
+
+[node name="Bouncer4" parent="." unique_id=65758537 instance=ExtResource("3_jm4lg")]
+position = Vector2(1520, 360)
+Radius = 80.0
+
+[node name="Signpost" parent="." unique_id=1017243717 node_paths=PackedStringArray("LevelNode") instance=ExtResource("6_cxex0")]
+position = Vector2(200, 1040)
+LevelNode = NodePath("..")
+facingRight = false
+height = 299
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1725622440]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1464496993]
+position = Vector2(-132.5, -80)
+shape = SubResource("RectangleShape2D_d454l")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1774672088]
+position = Vector2(2160, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1010922648]
+position = Vector2(-120, 340)
+shape = SubResource("RectangleShape2D_6cy6r")

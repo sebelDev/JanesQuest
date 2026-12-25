@@ -111,14 +111,27 @@ public partial class Player : CharacterBody2D
 	}
 
 	// Plays an animation.
-	public void PlayAnimation(string name, bool forceRestart = false)
+	// Does nothing if restartIfPlaying is false and the sprite is already playing the given animation.
+	public void PlayAnimation(string name, bool restartIfPlaying = false)
 	{
-		if (Sprite.IsPlaying() && Sprite.Animation == name && !forceRestart)
+
+		bool sameAnimation = Sprite.IsPlaying() && Sprite.Animation == name;
+
+		if (sameAnimation && (!restartIfPlaying))
 		{
 			return;
 		}
 
+		int frame = Sprite.Frame;
+		float progress = Sprite.FrameProgress;
+
 		Sprite.Play(name);
+
+		if (!restartIfPlaying)
+		{
+			Sprite.SetFrameAndProgress(frame, progress);
+		}
+
 		// This function would use the spear variant automatically.
 		// But this game doesn't have spears yet
 	}
@@ -393,6 +406,13 @@ public partial class Player : CharacterBody2D
 	// Play a footstep sound whenever the player lands on the floor
 	private void OnLanded()
 	{
-		PlaySound("PlayerFootstep");
+		if (StateMachine.CurrentStateName == "Physics")
+		{
+			PlaySound("PlayerFootstep");
+		}
+		else if (StateMachine.CurrentStateName == "Skating")
+		{
+			PlaySound("SkateLand");
+		}
 	}
 }

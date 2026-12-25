@@ -15,6 +15,8 @@ public partial class Bouncer : Strikable
 	// Onready.
 	private AudioStreamPlayer2D _metalSound;
 
+	private Tween _currentTween;
+
 	[Export]
 	public float Radius = 40.0f;
 
@@ -42,8 +44,30 @@ public partial class Bouncer : Strikable
         Update();
     }
 
+	// Bumps the sprite in a certain direction
+	private void AnimateImpactFromPosition(Vector2 global)
+	{
+		Vector2 difference = ToLocal(global);
+		Vector2 direction = difference.Normalized();
+
+		_sprite.Position = direction * - 12.0f;
+
+		if (_currentTween != null)
+		{
+			_currentTween.Stop();
+		}
+
+		_currentTween = GetTree().CreateTween();
+		_currentTween.SetEase(Tween.EaseType.Out);
+		_currentTween.SetTrans(Tween.TransitionType.Cubic);
+		_currentTween.TweenProperty(_sprite, new NodePath(Node2D.PropertyName.Position), Vector2.Zero, 0.1f);
+		_currentTween.Play();
+	}
+
     public override void OnDive(Player player)
     {	
+
+		AnimateImpactFromPosition(player.GlobalPosition);
 
 		_hitSound.Play();
 		_metalSound.Play();

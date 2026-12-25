@@ -4,16 +4,18 @@
 [ext_resource type="Texture2D" uid="uid://c3hxrxow2s2wm" path="res://assets/sprites/placeholder/signpost.png" id="1_li184"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ag7my"]
-size = Vector2(80, 970)
+resource_local_to_scene = true
+size = Vector2(80, 382)
 
 [node name="Signpost" type="Area2D" unique_id=1017243717]
 collision_layer = 0
 collision_mask = 4
 monitorable = false
 script = ExtResource("1_634ek")
+height = 382
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2077382857]
-position = Vector2(0, -475)
+[node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=2077382857]
+position = Vector2(0, -191)
 shape = SubResource("RectangleShape2D_ag7my")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=2078179316]

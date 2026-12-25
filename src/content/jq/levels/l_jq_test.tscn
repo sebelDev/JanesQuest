@@ -1,14 +1,14 @@
 [gd_scene format=4 uid="uid://b825v0eyvp3s8"]
 
-[ext_resource type="Script" uid="uid://brv3pb70jhlf0" path="res://src/scripts/nodes/core/Level.cs" id="1_777l4"]
-[ext_resource type="PackedScene" uid="uid://31ogju2fyepp" path="res://src/game/mechanics/jq/bouncer.tscn" id="3_bhjvl"]
-[ext_resource type="PackedScene" uid="uid://cqmgs6so1hg2k" path="res://src/game/mechanics/jq/lock_block.tscn" id="4_777l4"]
-[ext_resource type="Texture2D" uid="uid://wlf0wkw25hca" path="res://assets/sprites/placeholder/tiles.png" id="4_gaixj"]
-[ext_resource type="PackedScene" uid="uid://b4sodrh3rkg4m" path="res://src/game/mechanics/jq/key.tscn" id="5_6sjvw"]
-[ext_resource type="PackedScene" uid="uid://c2r0nwtaq5l7x" path="res://src/game/mechanics/jq/signpost.tscn" id="6_u328w"]
+[ext_resource type="Script" uid="uid://brv3pb70jhlf0" path="res://src/scripts/nodes/core/Level.cs" id="1_fb42f"]
+[ext_resource type="Texture2D" uid="uid://wlf0wkw25hca" path="res://assets/sprites/placeholder/tiles.png" id="2_w77j5"]
+[ext_resource type="PackedScene" uid="uid://31ogju2fyepp" path="res://src/game/mechanics/jq/bouncer.tscn" id="3_4hbbf"]
+[ext_resource type="PackedScene" uid="uid://cqmgs6so1hg2k" path="res://src/game/mechanics/jq/lock_block.tscn" id="4_hpamo"]
+[ext_resource type="PackedScene" uid="uid://b4sodrh3rkg4m" path="res://src/game/mechanics/jq/key.tscn" id="5_exdfi"]
+[ext_resource type="PackedScene" uid="uid://c2r0nwtaq5l7x" path="res://src/game/mechanics/jq/signpost.tscn" id="6_uhxhi"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s7hv1"]
-texture = ExtResource("4_gaixj")
+texture = ExtResource("2_w77j5")
 texture_region_size = Vector2i(80, 80)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(40, -40, -40, -40, -40, 40, 40, 40)
@@ -30,7 +30,7 @@ physics_layer_1/collision_mask = 0
 sources/1 = SubResource("TileSetAtlasSource_s7hv1")
 
 [node name="Level" type="Node2D" unique_id=2053912208 node_paths=PackedStringArray("SpawnPoint", "Terrain")]
-script = ExtResource("1_777l4")
+script = ExtResource("1_fb42f")
 SpawnPoint = NodePath("SpawnPoint")
 Terrain = NodePath("Terrain")
 
@@ -41,18 +41,23 @@ tile_set = SubResource("TileSet_31j0i")
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=1376659371]
 position = Vector2(240, 880)
 
-[node name="Bouncer" parent="." unique_id=558509703 instance=ExtResource("3_bhjvl")]
+[node name="Bouncer" parent="." unique_id=558509703 instance=ExtResource("3_4hbbf")]
 position = Vector2(1320, 720)
 Radius = 60.0
 
-[node name="LockBlock" parent="." unique_id=1689753568 instance=ExtResource("4_777l4")]
+[node name="Bouncer2" parent="." unique_id=1562125815 instance=ExtResource("3_4hbbf")]
+position = Vector2(680, 720)
+Radius = 80.0
+
+[node name="LockBlock" parent="." unique_id=1689753568 instance=ExtResource("4_hpamo")]
 position = Vector2(160, 480)
 Size = Vector2i(160, 160)
 
-[node name="Key" parent="." unique_id=1517100258 node_paths=PackedStringArray("Lock") instance=ExtResource("5_6sjvw")]
+[node name="Key" parent="." unique_id=1517100258 node_paths=PackedStringArray("Lock") instance=ExtResource("5_exdfi")]
 position = Vector2(1520, 480)
 Lock = NodePath("../LockBlock")
 
-[node name="Signpost" parent="." unique_id=1017243717 node_paths=PackedStringArray("Level") instance=ExtResource("6_u328w")]
+[node name="Signpost" parent="." unique_id=1017243717 node_paths=PackedStringArray("LevelNode") instance=ExtResource("6_uhxhi")]
 position = Vector2(1760, 720)
-Level = NodePath("..")
+LevelNode = NodePath("..")
+height = 642

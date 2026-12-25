@@ -14,7 +14,7 @@ public partial class PlayerStateWalkOffscreen : State
 	public override void OnStateEntered(string lastState, Variant? flags = null)
 	{
 		_facingRight = (bool)flags;
-		_isSkating = lastState == "Skating" || lastState == "Diving";
+		_isSkating = lastState == "Skating";// || lastState == "Diving";
 		//_player.Velocity = new Vector2(_player.Velocity.X, Mathf.Max(_));
 
 		GD.Print(_isSkating, _facingRight);

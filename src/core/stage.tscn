@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://d3wg4larrni7m"]
 
 [ext_resource type="Script" uid="uid://bvkrdnk2wha5f" path="res://src/scripts/nodes/core/Stage.cs" id="1_s7hv1"]
-[ext_resource type="PackedScene" uid="uid://b825v0eyvp3s8" path="res://src/content/jq/levels/test_level.tscn" id="2_mlrf1"]
+[ext_resource type="PackedScene" uid="uid://b825v0eyvp3s8" path="res://src/content/jq/levels/l_jq_test.tscn" id="2_mlrf1"]
 [ext_resource type="Script" uid="uid://d4nsox1p013ff" path="res://src/scripts/classes/LevelMetadata.cs" id="3_baofn"]
 [ext_resource type="Script" uid="uid://d02byyrqchkth" path="res://src/scripts/classes/LevelSequence.cs" id="4_iwiuh"]
+[ext_resource type="PackedScene" uid="uid://bjglwwjgejmjb" path="res://src/content/jq/levels/l_jq_test2.tscn" id="4_mewxp"]
 [ext_resource type="PackedScene" uid="uid://brhd1pqlikle6" path="res://src/game/basic/player.tscn" id="4_mlrf1"]
 [ext_resource type="PackedScene" uid="uid://m8ukmhileaqq" path="res://src/utils/controller.tscn" id="5_aixoj"]
 
@@ -12,9 +13,14 @@ script = ExtResource("3_baofn")
 LevelScene = ExtResource("2_mlrf1")
 metadata/_custom_type_script = "uid://d4nsox1p013ff"
 
+[sub_resource type="Resource" id="Resource_fb42f"]
+script = ExtResource("3_baofn")
+LevelScene = ExtResource("4_mewxp")
+metadata/_custom_type_script = "uid://d4nsox1p013ff"
+
 [sub_resource type="Resource" id="Resource_mlrf1"]
 script = ExtResource("4_iwiuh")
-Levels = Array[Object]([SubResource("Resource_aixoj"), SubResource("Resource_aixoj")])
+Levels = Array[Object]([SubResource("Resource_aixoj"), SubResource("Resource_fb42f")])
 metadata/_custom_type_script = "uid://d02byyrqchkth"
 
 [node name="Stage" type="CanvasGroup" unique_id=1236913319]
@@ -38,6 +44,7 @@ z_index = 5
 Controller = NodePath("../Controller")
 
 [node name="Camera" type="Camera2D" parent="Player" unique_id=414999972]
+zoom = Vector2(1.5, 1.5)
 limit_left = 0
 limit_top = 0
 limit_right = 1920

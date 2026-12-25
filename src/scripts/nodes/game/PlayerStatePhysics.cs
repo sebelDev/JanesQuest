@@ -20,6 +20,12 @@ public partial class PlayerStatePhysics : State
 	// Handles horizontal movement, jumping and gravity.
 	public override  void StatePhysicsProcess(double delta)
 	{	
+
+		if (_player.Controller.IsActionJustPressed("debug"))
+		{
+			_player.StateMachine.ChangeState("Debug");
+			return;
+		}
 		
 		Vector2 velocity = _player.Velocity;
 
@@ -31,7 +37,16 @@ public partial class PlayerStatePhysics : State
 			_player.Sprite.FlipH = _player.LastDirection < 0;
 		}
 
-		velocity.X = Mathf.MoveToward(velocity.X, direction * Player.RunSpeed, Player.Acceleration * (float)delta);
+		float targetSpeed = direction * Player.RunSpeed;
+
+		// Decelerate slower when moving faster than run speed in midair
+		float acceleration = Player.Acceleration;
+		if (Mathf.Abs(velocity.X) > Mathf.Abs(targetSpeed) && Mathf.Sign(direction) == Mathf.Sign(velocity.X) && !_player.IsOnFloor())
+		{
+			acceleration /= 3.0f;
+		}
+
+		velocity.X = Mathf.MoveToward(velocity.X, targetSpeed, acceleration * (float)delta);
 
 		velocity = _player.ApplyGeneralVerticalPhysics(velocity, delta, _player.HasSkateboard);
 
@@ -54,10 +69,9 @@ public partial class PlayerStatePhysics : State
 		{
 			if (Mathf.Abs(_player.Velocity.X) > 0.0f)
 			{
-				if (!_player.IsPlayingAnimation("run"))
-				{
-					_player.PlayAnimation("run");
-				}
+
+				//float customSpeed = Mathf.Abs(_player.Velocity.X) / Player.RunSpeed;
+				_player.PlayAnimation("run");
 			}
 			else
 			{

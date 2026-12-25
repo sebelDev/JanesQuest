@@ -5,3 +5,18 @@
 [node name="Main" type="Node" unique_id=1418168914]
 
 [node name="Stage" parent="." unique_id=1503484394 instance=ExtResource("1_avv2o")]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1017374334]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1225765443]
+transparent_bg = true
+handle_input_locally = false
+audio_listener_enable_2d = true
+size = Vector2i(1920, 1080)
+render_target_update_mode = 0
